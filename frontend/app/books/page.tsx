@@ -11,6 +11,7 @@ import {
   getBooks,
   createBook,
   updateBook,
+  deleteBook,
 } from "@/services/bookService";
 
 export default function BooksPage() {
@@ -62,6 +63,21 @@ export default function BooksPage() {
       setShowForm(false);
     } catch (error) {
       console.error(error);
+    }
+  }
+
+  async function handleDelete(id: number) {
+    const confirmed = window.confirm(
+        "Are you sure you want to delete this book?"
+    );
+
+    if (!confirmed) return;
+
+    try {
+        await deleteBook(id);
+        await loadBooks();
+    } catch (error) {
+        console.error("Failed to delete book:", error);
     }
   }
 
@@ -169,6 +185,14 @@ export default function BooksPage() {
                   className="bg-yellow-500 hover:bg-yellow-600 text-white px-3 py-1 rounded"
                 >
                   Edit
+                </button>
+
+                <button
+
+                    onClick={() => handleDelete(book.id)}
+                    className="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded"
+                >
+                    Delete
                 </button>
 
               </td>
