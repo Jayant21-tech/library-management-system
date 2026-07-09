@@ -1,10 +1,10 @@
 # Python
+backend/venv/
 __pycache__/
 *.py[cod]
-.venv/
-venv/
 
 # Environment
+backend/.env
 .env
 
 # Node
@@ -15,12 +15,15 @@ node_modules/
 .vscode/
 .idea/
 
-# OS
-.DS_Store
-Thumbs.db
-
 # Logs
 *.log
 
-# Alembic cache
-*.pyc
+# OS
+.DS_Store
+Thumbs.db
+~$*
+
+backend/venv/
+backend/.env
+~$*
+*.docx
